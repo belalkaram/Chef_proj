@@ -1,0 +1,642 @@
+{
+	"info": {
+		"_postman_id": "12345678-1234-1234-1234-123456789012",
+		"name": "Chef Recipes API - Complete Collection",
+		"description": "Complete API collection for Chef_proj Laravel application with Blade + API dual system",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000/api",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Admin Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    if (response.success && response.data.session_id) {",
+									"        console.log('Login successful. Session ID: ' + response.data.session_id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@recipevault.com\",\n    \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "login"]
+						},
+						"description": "Login as admin to get authentication token"
+					}
+				},
+				{
+					"name": "Admin Register",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"New Admin\",\n    \"email\": \"newadmin@example.com\",\n    \"password\": \"password123\",\n    \"password_confirmation\": \"password123\",\n    \"phone\": \"+20123456789\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/register",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "register"]
+						},
+						"description": "Register new admin account"
+					}
+				},
+				{
+					"name": "Admin Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/profile",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "profile"]
+						},
+						"description": "Get admin profile information"
+					}
+				},
+				{
+					"name": "Admin Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/logout",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "logout"]
+						},
+						"description": "Logout admin and revoke token"
+					}
+				}
+			],
+			"description": "Admin authentication endpoints"
+		},
+		{
+			"name": "Dashboard",
+			"item": [
+				{
+					"name": "Dashboard Data",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/dashboard",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "dashboard"]
+						},
+						"description": "Get complete dashboard data including stats and recent items"
+					}
+				},
+				{
+					"name": "Statistics Only",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/stats",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "stats"]
+						},
+						"description": "Get only statistics data"
+					}
+				}
+			],
+			"description": "Dashboard and statistics endpoints"
+		},
+		{
+			"name": "Users Management",
+			"item": [
+				{
+					"name": "Get All Admins",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/users?page=1&per_page=15&search=&status=&sort_by=created_at&sort_order=desc",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "users"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "per_page",
+									"value": "15"
+								},
+								{
+									"key": "search",
+									"value": ""
+								},
+								{
+									"key": "status",
+									"value": ""
+								},
+								{
+									"key": "sort_by",
+									"value": "created_at"
+								},
+								{
+									"key": "sort_order",
+									"value": "desc"
+								}
+							]
+						},
+						"description": "Get paginated list of admin users with optional filters"
+					}
+				},
+				{
+					"name": "Create Admin",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Test Admin\",\n    \"email\": \"testadmin@example.com\",\n    \"password\": \"password123\",\n    \"password_confirmation\": \"password123\",\n    \"phone\": \"+20123456789\",\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/users",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "users"]
+						},
+						"description": "Create new admin user"
+					}
+				},
+				{
+					"name": "Get Single Admin",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/users/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "users", "1"]
+						},
+						"description": "Get specific admin user by ID"
+					}
+				},
+				{
+					"name": "Update Admin",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated Admin Name\",\n    \"email\": \"updatedadmin@example.com\",\n    \"phone\": \"+20987654321\",\n    \"is_active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/users/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "users", "1"]
+						},
+						"description": "Update admin user information"
+					}
+				},
+				{
+					"name": "Toggle Admin Status",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/users/1/toggle-status",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "users", "1", "toggle-status"]
+						},
+						"description": "Toggle admin user active/inactive status"
+					}
+				},
+				{
+					"name": "Delete Admin",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/users/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "users", "1"]
+						},
+						"description": "Delete admin user (cannot delete last admin)"
+					}
+				}
+			],
+			"description": "Admin users management endpoints"
+		},
+		{
+			"name": "Recipes Management",
+			"item": [
+				{
+					"name": "Get All Recipes",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/recipes?page=1&per_page=15&search=&tag=&sort_by=created_at&sort_order=desc",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "recipes"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "per_page",
+									"value": "15"
+								},
+								{
+									"key": "search",
+									"value": ""
+								},
+								{
+									"key": "tag",
+									"value": ""
+								},
+								{
+									"key": "sort_by",
+									"value": "created_at"
+								},
+								{
+									"key": "sort_order",
+									"value": "desc"
+								}
+							]
+						},
+						"description": "Get paginated list of recipes with optional filters"
+					}
+				},
+				{
+					"name": "Create Recipe",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Delicious Pasta\",\n    \"ingredients\": [\n        \"500g pasta\",\n        \"2 cups tomato sauce\",\n        \"100g parmesan cheese\",\n        \"2 cloves garlic\",\n        \"Fresh basil\"\n    ],\n    \"steps\": [\n        \"Boil water in a large pot\",\n        \"Add pasta and cook for 10-12 minutes\",\n        \"Heat tomato sauce in a pan\",\n        \"Add minced garlic to sauce\",\n        \"Drain pasta and mix with sauce\",\n        \"Serve with parmesan and basil\"\n    ],\n    \"cook_time\": \"25 minutes\",\n    \"servings\": 4,\n    \"tags\": [\"Italian\", \"Pasta\", \"Dinner\", \"Easy\"]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/recipes",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "recipes"]
+						},
+						"description": "Create new recipe"
+					}
+				},
+				{
+					"name": "Create Recipe with Image",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Delicious Pasta with Image",
+									"type": "text"
+								},
+								{
+									"key": "ingredients[]",
+									"value": "500g pasta",
+									"type": "text"
+								},
+								{
+									"key": "ingredients[]",
+									"value": "2 cups tomato sauce",
+									"type": "text"
+								},
+								{
+									"key": "ingredients[]",
+									"value": "100g parmesan cheese",
+									"type": "text"
+								},
+								{
+									"key": "steps[]",
+									"value": "Boil water in a large pot",
+									"type": "text"
+								},
+								{
+									"key": "steps[]",
+									"value": "Add pasta and cook for 10-12 minutes",
+									"type": "text"
+								},
+								{
+									"key": "steps[]",
+									"value": "Serve with parmesan",
+									"type": "text"
+								},
+								{
+									"key": "cook_time",
+									"value": "25 minutes",
+									"type": "text"
+								},
+								{
+									"key": "servings",
+									"value": "4",
+									"type": "text"
+								},
+								{
+									"key": "tags[]",
+									"value": "Italian",
+									"type": "text"
+								},
+								{
+									"key": "tags[]",
+									"value": "Pasta",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"description": "Upload an image file (JPG, PNG, WebP)",
+									"type": "file"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/recipes",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "recipes"]
+						},
+						"description": "Create new recipe with image upload"
+					}
+				},
+				{
+					"name": "Get Single Recipe",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/recipes/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "recipes", "1"]
+						},
+						"description": "Get specific recipe by ID"
+					}
+				},
+				{
+					"name": "Update Recipe",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated Delicious Pasta\",\n    \"ingredients\": [\n        \"500g whole wheat pasta\",\n        \"2 cups homemade tomato sauce\",\n        \"150g parmesan cheese\",\n        \"3 cloves garlic\",\n        \"Fresh basil and oregano\"\n    ],\n    \"steps\": [\n        \"Boil salted water in a large pot\",\n        \"Add pasta and cook al dente\",\n        \"Heat tomato sauce with herbs\",\n        \"Add minced garlic to sauce\",\n        \"Drain pasta and toss with sauce\",\n        \"Serve hot with parmesan and fresh herbs\"\n    ],\n    \"cook_time\": \"30 minutes\",\n    \"servings\": 6,\n    \"tags\": [\"Italian\", \"Pasta\", \"Dinner\", \"Healthy\", \"Vegetarian\"]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/recipes/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "recipes", "1"]
+						},
+						"description": "Update recipe information"
+					}
+				},
+				{
+					"name": "Delete Recipe",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/admin/recipes/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "admin", "recipes", "1"]
+						},
+						"description": "Delete recipe"
+					}
+				}
+			],
+			"description": "Recipes management endpoints"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "admin_token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
